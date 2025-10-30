@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Vue UMD App</title>
+    <link rel="stylesheet" href="../dist/style.css" />
+    <script src="../dist/Library/assets/chart-technical-studies.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+</head>
+<body  style="height: 100vh; width: 100vw">
+    <div id="chartContainer" style="height: 100%; width: 100%"></div>
+    <button onclick="onHandleTechStudies()">Indicators</button>
+
+    <script>
+        function onHandleTechStudies() {
+            window.Chart.handleUIChartActionsCallBack({
+                data: {
+                    action: 'ADD_LINE_STUDY',
+                    value: {
+                        type: 'LINESTUDY',
+                        subAction: 'ADD',
+                        studyKey: 'studyId',
+                    },
+                },
+            })
+        }
+    </script>
+
+    <script type="module">
+        import StockChart from '../dist/Library/stock-chart.js'
+
+        const rootProps = {
+            AppType: 'Web',
+            chartContainerId: '#chartContainer',
+            config: {
+                chartToolbar: {
+                    id: 1,
+                    name: 'chart-toolbar',
+                    props: {
+                        isHideToolbar: false,
+                        isHideSymbolSearch: false,
+                        isHideMovingAverageDropdown: false,
+                        isHideChartStyle: false,
+                        isHideGeneralChartDropdown: false,
+                        isHideIndicatorSettingsBtn: false
+                    }
+                },
+                chartLineStudyPanel: {
+                    id: 2,
+                    name: 'chart-line-study-panel',
+                    props: {
+                        isHideLineStudyPanel: false
+                    },
+                    excludeStudies: []
+                },
+                bottomPanel: {
+                    id: 3,
+                    name: 'bottom-panel',
+                    props: {
+                        isHideBottomPanel: true,
+                        isHideIntervals: false,
+                        isHidePeriodBtn: false,
+                        isHideAddSpaceBtn: false,
+                        isHideRemoveSpaceBtn: false,
+                        isHideCustomZoomBtn: false,
+                        isHideResetBtn: false,
+                        isHideZoomOutBtn: false,
+                        isHideZoomInBtn: false
+                    }
+                },
+                chartLegend: {
+                    id: 4,
+                    name: 'chart-legend',
+                    props: {
+                        isHideLegend: false,
+                        isHideCompanyDetails: false,
+                        isHideSymbol: false,
+                        isHideExchange: false,
+                        isHideCompanyFullName: false,
+                        isHideOHLCValues: false,
+                        isHideLTP: false,
+                        isHideDate: false
+                    }
+                }
+            },
+            dataObject: {
+                symbol: '2200',
+                exgDetails: 'TDWL',
+                companyName: 'APC',
+                pointOpen: 6.14,
+                pointHigh: 7.05,
+                pointLow: 6.03,
+                pointClose: 6.78,
+                ohlcColorCSS: '#00ff00',
+                symbolLTP: 6.98,
+                pointDate: '2025-10-08'
+            },
+            externalUI: {
+                handleLineStudy: (study ) => {
+                    console.log( 'handleLineStudy', study);
+                }
+            }
+        };
+
+        window.Chart = new StockChart(rootProps, 'BASIC');
+        window.Chart.init();
+        // window.Chart.#getIndicatorsList(); cannot access
+    </script>
+</body>
+</html>
